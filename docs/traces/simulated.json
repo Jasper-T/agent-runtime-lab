@@ -1,0 +1,309 @@
+{
+  "source": "SIMULATED, NOT LIVE",
+  "rounds": [
+    {
+      "request": {
+        "model": "deepseek-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "只依据查询结果回答物流问题。"
+          },
+          {
+            "role": "user",
+            "content": "帮我查一下订单 A102 到哪了？"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_order",
+              "description": "按订单号查询运单号",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "track",
+              "description": "按运单号查询物流状态",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "tracking_no": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tracking_no"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high",
+        "stream": false,
+        "max_tokens": 2048
+      },
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "[omitted]",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "id": "id1",
+                  "function": {
+                    "name": "get_order",
+                    "arguments": "{\"order_id\": \"A102\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "http_status": 200
+    },
+    {
+      "request": {
+        "model": "deepseek-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "只依据查询结果回答物流问题。"
+          },
+          {
+            "role": "user",
+            "content": "帮我查一下订单 A102 到哪了？"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "reasoning_content": "[omitted]",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "id1",
+                "function": {
+                  "name": "get_order",
+                  "arguments": "{\"order_id\": \"A102\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "id1",
+            "content": "SF789"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_order",
+              "description": "按订单号查询运单号",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "track",
+              "description": "按运单号查询物流状态",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "tracking_no": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tracking_no"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high",
+        "stream": false,
+        "max_tokens": 2048
+      },
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "[omitted]",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "id": "id2",
+                  "function": {
+                    "name": "track",
+                    "arguments": "{\"tracking_no\": \"SF789\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "http_status": 200
+    },
+    {
+      "request": {
+        "model": "deepseek-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "只依据查询结果回答物流问题。"
+          },
+          {
+            "role": "user",
+            "content": "帮我查一下订单 A102 到哪了？"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "reasoning_content": "[omitted]",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "id1",
+                "function": {
+                  "name": "get_order",
+                  "arguments": "{\"order_id\": \"A102\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "id1",
+            "content": "SF789"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "reasoning_content": "[omitted]",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "id2",
+                "function": {
+                  "name": "track",
+                  "arguments": "{\"tracking_no\": \"SF789\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "id2",
+            "content": "已到杭州分拨中心"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_order",
+              "description": "按订单号查询运单号",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "track",
+              "description": "按运单号查询物流状态",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "tracking_no": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tracking_no"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high",
+        "stream": false,
+        "max_tokens": 2048
+      },
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "运单 SF789 已到杭州分拨中心。"
+            }
+          }
+        ]
+      },
+      "http_status": 200
+    }
+  ]
+}

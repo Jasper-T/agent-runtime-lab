@@ -14,6 +14,13 @@ class Tool:
 class Call:
     name: str
     arguments: dict[str, str]
+    call_id: str | None = None
+    provider_message: dict | None = None
+
+
+@dataclass(frozen=True)
+class Halt:
+    status: str
 
 
 @dataclass
@@ -55,15 +62,19 @@ async def run(task, model, tools, max_rounds=4):
     for turn in range(1, max_rounds + 1):
         context = build_context(history, tools)
         action = await model(context)
+        if isinstance(action, Halt):
+            return Result(action.status, history, turn)
         if isinstance(action, str) and action.strip():
             history.append({"role": "assistant", "content": action})
             return Result("answered", history, turn)
         if not isinstance(action, Call) or not isinstance(action.name, str):
             return Result("invalid_response", history, turn)
 
-        call_id = f"c{turn}"
+        call_id = action.call_id or f"c{turn}"
         history.append({"role": "assistant", "id": call_id,
                         "name": action.name, "arguments": action.arguments})
+        if action.provider_message is not None:
+            history[-1]["provider_message"] = action.provider_message
         try:
             output = execute(action, tools)
         except (KeyError, ValueError) as exc:

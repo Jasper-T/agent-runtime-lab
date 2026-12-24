@@ -1,0 +1,82 @@
+{
+  "case": "order",
+  "rounds": [
+    {
+      "request": {
+        "model": "deepseek-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "只依据查询结果回答物流问题。"
+          },
+          {
+            "role": "user",
+            "content": "帮我查一下订单 A102 到哪了？"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_order",
+              "description": "按订单号查询运单号",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "track",
+              "description": "按运单号查询物流状态",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "tracking_no": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tracking_no"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high",
+        "stream": false,
+        "max_tokens": 2048
+      },
+      "response": {
+        "error": {
+          "message": "Insufficient Balance (request_id: omitted)",
+          "type": "insufficient_balance_error",
+          "param": null,
+          "code": "insufficient_balance_error"
+        }
+      },
+      "http_status": 402,
+      "elapsed_ms": 498
+    }
+  ],
+  "status": "http_402",
+  "last": {
+    "role": "user",
+    "content": "帮我查一下订单 A102 到哪了？"
+  }
+}
